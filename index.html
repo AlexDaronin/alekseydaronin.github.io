@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алексей Даронин — Portfolio</title>
+<meta name="description" content="AI specialist, iOS developer, content creator.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0e0e0e;
+  --bg2: #161616;
+  --bg3: #1f1f1f;
+  --border: #2a2a2a;
+  --text: #f0ede8;
+  --muted: #6b6b6b;
+  --accent: #f59e0b;
+  --accent2: #e8845a;
+  --font: 'Syne', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s, border-bottom 0.3s;
+}
+header.scrolled {
+  background: rgba(14,14,14,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.2s;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-contact {
+  background: var(--accent);
+  color: #000 !important;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  transition: opacity 0.2s !important;
+}
+.nav-contact:hover { opacity: 0.85; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.25);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-title {
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-title .serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--muted); transform: translateY(-1px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 32px 24px;
+  border-right: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(245,158,11,0.03); }
+.stat-number {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ===== SECTION SHARED ===== */
+.section {
+  padding: 100px 40px;
+}
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.section-num {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 60px;
+}
+.section-title-text {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.section-heading {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.section-heading .serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.section-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 60px;
+}
+
+/* ===== REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== PROJECT CARDS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.project-card {
+  background: var(--bg2);
+  padding: 40px;
+  transition: background 0.3s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(245,158,11,0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.project-card:hover { background: var(--bg3); }
+.project-card:hover::before { opacity: 1; }
+
+.project-card.wide {
+  grid-column: span 2;
+}
+
+.project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.project-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.status-live {
+  background: rgba(34,197,94,0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34,197,94,0.2);
+}
+.status-live::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.status-wip {
+  background: rgba(245,158,11,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(245,158,11,0.2);
+}
+.status-wip::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.status-exp {
+  background: rgba(148,163,184,0.1);
+  color: #94a3b8;
+  border: 1px solid rgba(148,163,184,0.2);
+}
+
+.project-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.project-type {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.project-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: gap 0.2s;
+}
+.project-link:hover { gap: 12px; }
+
+/* Wide card layout */
+.wide-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.wide-left {}
+.wide-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.mini-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.mini-card:hover { border-color: rgba(245,158,11,0.3); }
+.mini-icon { font-size: 20px; margin-bottom: 8px; }
+.mini-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.mini-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ===== SKILLS SECTION ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.skill-card {
+  background: var(--bg2);
+  padding: 32px;
+  transition: background 0.3s;
+}
+.skill-card:hover { background: var(--bg3); }
+.skill-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.skill-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.skill-tools {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-quote {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text);
+}
+.about-quote span { color: var(--accent); }
+.about-right {}
+.about-line {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.about-line:first-child { border-top: 1px solid var(--border); }
+.about-line-num {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  width: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.about-line-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.about-line-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== CONTACT ===== */
+.contact-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-wrap::before {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-heading {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.contact-heading .serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.contact-sub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+.contact-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contact-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.contact-link.primary {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+.contact-link.primary:hover { opacity: 0.85; }
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-built {
+  font-size: 12px;
+  color: var(--border);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  header { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 20px 80px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); padding: 0; }
+  .stat-item:nth-child(2) { border-right: none; }
+  .section { padding: 60px 20px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.wide { grid-column: span 1; }
+  .wide-inner { grid-template-columns: 1fr; gap: 32px; }
+  .wide-right { grid-template-columns: 1fr 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-wrap { padding: 40px 24px; }
+  footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">Alexey Daronin</a>
+  <nav class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="https://t.me/alekseydar1" target="_blank" class="nav-contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Available for work</div>
+    <h1 class="hero-title">
+      AI Tools.<br>
+      iOS Apps.<br>
+      <span class="serif">Real Products.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Специалист по AI-инструментам с практическим опытом в создании контента и разработке продуктов. Работаю на стыке технологий и маркетинга.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">
+        See my work
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <a href="https://t.me/alekseydar1" target="_blank" class="btn-secondary">
+        Get in touch
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-number">2</div>
+      <div class="stat-label">iOS apps<br>published</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">AI video<br>platforms</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Websites built<br>with AI</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Tools explored<br>& tested</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <div class="section-line"></div>
+      <span class="section-title-text">Projects</span>
+    </div>
+    <h2 class="section-heading reveal">
+      Things I've <span class="serif">built</span>
+    </h2>
+    <p class="section-desc reveal" style="transition-delay:0.1s">
+      От iOS-приложений в App Store до AI-видео и сайтов на заказ.
+    </p>
+
+    <div class="projects-grid">
+
+      <!-- Moneio -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon-wrap">💰</div>
+          <span class="project-status status-live">Live</span>
+        </div>
+        <div class="project-type">iOS App</div>
+        <h3 class="project-name">Moneio</h3>
+        <p class="project-desc">
+          Приложение для учёта личных финансов на iOS и iPadOS. Управление счетами, транзакциями и аналитика расходов. Данные хранятся локально на устройстве.
+        </p>
+        <div class="project-tags">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">iOS</span>
+          <span class="tag">iPadOS</span>
+          <span class="tag">Finance</span>
+        </div>
+        <a href="https://apps.apple.com/pl/app/moneio/id6759516764" target="_blank" class="project-link">
+          App Store
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- CalorieLens -->
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-top">
+          <div class="project-icon-wrap">🍎</div>
+          <span class="project-status status-wip">In Progress</span>
+        </div>
+        <div class="project-type">iOS App · AI-powered</div>
+        <h3 class="project-name">CalorieLens</h3>
+        <p class="project-desc">
+          Наведи камеру на блюдо — получи мгновенный AI-расчёт калорий и макронутриентов. Ежедневный лог, умные цели и детальная статистика. Публикация в App Store скоро.
+        </p>
+        <div class="project-tags">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">Vision AI</span>
+          <span class="tag">Health</span>
+          <span class="tag">iOS</span>
+        </div>
+        <span class="project-link" style="opacity:0.5; cursor:default;">
+          Coming soon
+        </span>
+      </div>
+
+      <!-- AI Video + Web — wide card -->
+      <div class="project-card wide reveal" style="transition-delay:0.15s">
+        <div class="wide-inner">
+          <div class="wide-left">
+            <div class="project-top">
+              <div class="project-icon-wrap">🎬</div>
+              <span class="project-status status-exp">Experience</span>
+            </div>
+            <div class="project-type">AI Content & Web</div>
+            <h3 class="project-name">AI Video & Websites</h3>
+            <p class="project-desc">
+              Работа с AI-видеоплатформами для создания рекламных и клиентских форматов. Генерация персонажей, motion, вертикальное видео для Instagram/TikTok. Параллельно — разработка сайтов и лендингов с помощью AI-инструментов: от структуры до деплоя.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Higgsfield</span>
+              <span class="tag">Kling</span>
+              <span class="tag">Hailuo</span>
+              <span class="tag">CapCut</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Cursor</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">VPS</span>
+            </div>
+          </div>
+          <div class="wide-right">
+            <div class="mini-card">
+              <div class="mini-icon">🎭</div>
+              <div class="mini-title">AI Characters</div>
+              <div class="mini-desc">Генерация AI-персонажей и motion для рекламных форматов</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon">📱</div>
+              <div class="mini-title">Vertical Video</div>
+              <div class="mini-desc">Контент под Instagram Reels и TikTok, постобработка в CapCut</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon">🌐</div>
+              <div class="mini-title">AI Websites</div>
+              <div class="mini-desc">Сайты и лендинги на заказ с помощью Claude и Cursor</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon">⚡</div>
+              <div class="mini-title">Fast Deploy</div>
+              <div class="mini-desc">Быстрый цикл: идея → прототип → деплой на VPS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <div class="section-line"></div>
+      <span class="section-title-text">Skills</span>
+    </div>
+    <h2 class="section-heading reveal">
+      Tools of the <span class="serif">trade</span>
+    </h2>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI Инструменты</div>
+        <div class="skill-tools">Higgsfield, Kling, Hailuo, Claude, Cursor, CapCut, ChatGPT</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.1s">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Разработка</div>
+        <div class="skill-tools">SwiftUI, Supabase, HTML/CSS, деплой на VPS</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.2s">
+        <div class="skill-icon">📦</div>
+        <div class="skill-name">Продукт</div>
+        <div class="skill-tools">App Store, ASO, настройка монетизации, подписки</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.3s">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">AI-контент</div>
+        <div class="skill-tools">Генерация видео, AI-персонажи, вертикальные форматы, монтаж</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.4s">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Веб с AI</div>
+        <div class="skill-tools">Лендинги и сайты с помощью Claude + Cursor, HTML/CSS верстка</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.5s">
+        <div class="skill-icon">🧪</div>
+        <div class="skill-name">Подход</div>
+        <div class="skill-tools">Гипотеза → тест → анализ → следующий шаг. Быстрое освоение новых инструментов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <div class="section-line"></div>
+      <span class="section-title-text">About</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-quote reveal">
+        "AI — это не отдельный инструмент, а часть <span>рабочего процесса</span>."
+      </div>
+      <div class="about-right reveal" style="transition-delay:0.15s">
+        <div class="about-line">
+          <span class="about-line-num">01</span>
+          <span class="about-line-text"><strong>Практический опыт</strong> — два живых iOS-приложения в App Store, AI-видео для клиентов, сайты под ключ.</span>
+        </div>
+        <div class="about-line">
+          <span class="about-line-num">02</span>
+          <span class="about-line-text"><strong>Быстро осваиваю новое</strong> — когда появился Higgsfield, разобрался за день. Cursor, Kling, Hailuo — аналогично.</span>
+        </div>
+        <div class="about-line">
+          <span class="about-line-num">03</span>
+          <span class="about-line-text"><strong>Системное мышление</strong> — не просто пользуюсь инструментами, а встраиваю их в продукт.</span>
+        </div>
+        <div class="about-line">
+          <span class="about-line-num">04</span>
+          <span class="about-line-text"><strong>Ищу команду</strong>, где AI — это рабочий инструмент, а не тренд. Польша, удалёнка.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="contact-wrap reveal">
+      <h2 class="contact-heading">Let's <span class="serif">work</span> together</h2>
+      <p class="contact-sub">Открыт к предложениям. Напишите в Telegram или на email.</p>
+      <div class="contact-links">
+        <a href="https://t.me/alekseydar1" target="_blank" class="contact-link primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          @alekseydar1
+        </a>
+        <a href="mailto:alekseydaronin@gmail.com" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          Email
+        </a>
+        <a href="https://apps.apple.com/pl/app/moneio/id6759516764" target="_blank" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Alexey Daronin</span>
+  <span class="footer-built" style="color: var(--muted); font-size:12px;">Poland · Available remotely</span>
+</footer>
+
+<script>
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Mouse glow on project cards
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+</script>
+</body>
+</html>
